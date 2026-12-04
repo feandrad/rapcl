@@ -1,0 +1,173 @@
+{
+  "$schema": "../schema/harnesses.schema.json",
+  "harnesses": {
+    "agy": {
+      "name": "Antigravity CLI",
+      "description": "Google Antigravity CLI agent harness",
+      "command": "agy",
+      "available": true,
+      "platforms": {
+        "darwin": {
+          "command": "caffeinate",
+          "args": [
+            "-i",
+            "agy",
+            "--dangerously-skip-permissions",
+            "--effort",
+            "high",
+            "--print-timeout",
+            "30m",
+            "-p",
+            "/$SKILL \"$PROMPT_FILE\""
+          ],
+          "template": "caffeinate -i agy --dangerously-skip-permissions --effort high --print-timeout 30m -p \"/$SKILL \\\"$PROMPT_FILE\\\"\""
+        },
+        "linux": {
+          "command": "agy",
+          "args": [
+            "--dangerously-skip-permissions",
+            "--effort",
+            "high",
+            "--print-timeout",
+            "30m",
+            "-p",
+            "/$SKILL \"$PROMPT_FILE\""
+          ],
+          "template": "agy --dangerously-skip-permissions --effort high --print-timeout 30m -p \"/$SKILL \\\"$PROMPT_FILE\\\"\""
+        }
+      }
+    },
+    "claude": {
+      "name": "Claude Code CLI",
+      "description": "Anthropic Claude Code CLI harness",
+      "command": "claude",
+      "available": true,
+      "platforms": {
+        "darwin": {
+          "command": "caffeinate",
+          "args": [
+            "-i",
+            "claude",
+            "--dangerously-skip-permissions",
+            "--effort",
+            "high",
+            "-p",
+            "/$SKILL \"$PROMPT_FILE\""
+          ],
+          "template": "caffeinate -i claude --dangerously-skip-permissions --effort high -p \"/$SKILL \\\"$PROMPT_FILE\\\"\""
+        },
+        "linux": {
+          "command": "claude",
+          "args": [
+            "--dangerously-skip-permissions",
+            "--effort",
+            "high",
+            "-p",
+            "/$SKILL \"$PROMPT_FILE\""
+          ],
+          "template": "claude --dangerously-skip-permissions --effort high -p \"/$SKILL \\\"$PROMPT_FILE\\\"\""
+        }
+      }
+    },
+    "codex": {
+      "name": "Codex CLI",
+      "description": "OpenAI Codex CLI harness",
+      "command": "codex",
+      "available": true,
+      "platforms": {
+        "darwin": {
+          "command": "caffeinate",
+          "args": [
+            "-i",
+            "codex",
+            "--dangerously-bypass-approvals-and-sandbox",
+            "--no-daemon",
+            "exec",
+            "\\$$SKILL \"$PROMPT_FILE\""
+          ],
+          "template": "caffeinate -i codex --dangerously-bypass-approvals-and-sandbox --no-daemon exec \"\\$$SKILL \\\"$PROMPT_FILE\\\"\""
+        },
+        "linux": {
+          "command": "codex",
+          "args": [
+            "--dangerously-bypass-approvals-and-sandbox",
+            "--no-daemon",
+            "exec",
+            "\\$$SKILL \"$PROMPT_FILE\""
+          ],
+          "template": "codex --dangerously-bypass-approvals-and-sandbox --no-daemon exec \"\\$$SKILL \\\"$PROMPT_FILE\\\"\""
+        }
+      }
+    },
+    "kiro": {
+      "name": "Kiro CLI",
+      "description": "AWS Kiro CLI agent chat harness",
+      "command": "kiro-cli",
+      "available": true,
+      "platforms": {
+        "darwin": {
+          "command": "caffeinate",
+          "args": [
+            "-i",
+            "kiro-cli",
+            "chat",
+            "--trust-all-tools",
+            "--no-interactive",
+            "--effort",
+            "high",
+            "/$SKILL \"$PROMPT_FILE\""
+          ],
+          "template": "caffeinate -i kiro-cli chat --trust-all-tools --no-interactive --effort high \"/$SKILL \\\"$PROMPT_FILE\\\"\""
+        },
+        "linux": {
+          "command": "kiro-cli",
+          "args": [
+            "chat",
+            "--trust-all-tools",
+            "--no-interactive",
+            "--effort",
+            "high",
+            "/$SKILL \"$PROMPT_FILE\""
+          ],
+          "template": "kiro-cli chat --trust-all-tools --no-interactive --effort high \"/$SKILL \\\"$PROMPT_FILE\\\"\""
+        }
+      }
+    },
+    "opencode": {
+      "name": "OpenCode CLI",
+      "description": "OpenCode autonomous agent execution harness",
+      "command": "opencode",
+      "available": true,
+      "platforms": {
+        "darwin": {
+          "command": "caffeinate",
+          "args": [
+            "-i",
+            "opencode",
+            "run",
+            "--auto",
+            "--variant",
+            "high",
+            "--command",
+            "$SKILL",
+            "$PROMPT_FILE"
+          ],
+          "template": "caffeinate -i opencode run --auto --variant high --command \"$SKILL\" \"$PROMPT_FILE\""
+        },
+        "linux": {
+          "command": "opencode",
+          "args": [
+            "run",
+            "--auto",
+            "--variant",
+            "high",
+            "--command",
+            "$SKILL",
+            "$PROMPT_FILE"
+          ],
+          "template": "opencode run --auto --variant high --command \"$SKILL\" \"$PROMPT_FILE\""
+        }
+      }
+    }
+  }
+}

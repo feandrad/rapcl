@@ -1,0 +1,25 @@
+{
+  "description": "Agent configured with Unix domain socket access adapter returns socket access definition",
+  "action": "getAgentAccess",
+  "agentId": "socket-agent",
+  "config": {
+    "providers": {
+      "local-provider": {
+        "type": "openai-compatible",
+        "model": "codellama"
+      }
+    },
+    "capabilities": {},
+    "agents": {
+      "socket-agent": {
+        "provider": "local-provider",
+        "name": "Socket Agent",
+        "description": "Agent accessed over local domain socket.",
+        "access": {
+          "type": "socket",
+          "path": "/var/run/agent.sock"
+        }
+      }
+    }
+  }
+}

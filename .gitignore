@@ -1,0 +1,41 @@
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# AI tools
+.claude/
+.kiro/
+.cursor/
+.copilot/
+
+# macOS
+.DS_Store
+
+# Next.js / Node
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+.next/
+out/
+.cache/
+pnpm-debug.log*
+
+
+# Environment
+.env
+.env*.local
+.env*
+**/.env
+**/.env.old
+**/.env.production
+infra/backups/
+!tooling/workers/.env
+
+# AWS
+.aws-sam/
+
+# Go
+build/
+rapcl

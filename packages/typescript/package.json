@@ -1,0 +1,49 @@
+{
+  "name": "@rapcl/core",
+  "version": "0.2.1",
+  "description": "Reference implementation for RAPCL (Reusable Agent/Provider Contract Layer)",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/feandrad/rapcl.git",
+    "directory": "packages/typescript"
+  },
+  "homepage": "https://github.com/feandrad/rapcl#readme",
+  "bugs": {
+    "url": "https://github.com/feandrad/rapcl/issues"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "node ./scripts/lint.js",
+    "format:check": "node ./scripts/format-check.js",
+    "test": "vitest run test/unit",
+    "test:conformance": "vitest run test/conformance",
+    "validate:schema": "node ./scripts/validate-schemas.js",
+    "validate:examples": "node ./scripts/validate-examples.js",
+    "verify": "pnpm run typecheck && pnpm run validate:schema && pnpm run validate:examples && pnpm run test && pnpm run test:conformance && pnpm run build && pnpm run lint && pnpm run format:check",
+    "check": "pnpm run verify"
+  },
+  "dependencies": {
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.1",
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.5"
+  }
+}

@@ -1,0 +1,4 @@
+{
+  "type": "socket",
+  "path": "/var/run/agent.sock"
+}

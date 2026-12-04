@@ -1,0 +1,23 @@
+{
+  "description": "Agent resolution to its configured provider",
+  "action": "resolveInvocation",
+  "config": {
+    "providers": {
+      "local-coder": {
+        "type": "openai-compatible",
+        "baseUrl": "http://localhost:11434/v1",
+        "model": "codellama",
+        "timeout": 600
+      }
+    },
+    "agents": {
+      "coder": {
+        "provider": "local-coder",
+        "name": "Coder",
+        "description": "Local coding agent."
+      }
+    },
+    "capabilities": {}
+  },
+  "invocation": "agent:coder"
+}

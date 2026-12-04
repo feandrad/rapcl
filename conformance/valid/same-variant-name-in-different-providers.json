@@ -1,0 +1,33 @@
+{
+  "description": "Scoping of variant names per provider namespace without collision",
+  "action": "resolveInvocation",
+  "config": {
+    "providers": {
+      "provider-a": {
+        "type": "openai",
+        "model": "model-a",
+        "timeout": 100,
+        "variants": {
+          "fast": {
+            "timeout": 10,
+            "customA": "valA"
+          }
+        }
+      },
+      "provider-b": {
+        "type": "anthropic",
+        "model": "model-b",
+        "timeout": 200,
+        "variants": {
+          "fast": {
+            "timeout": 20,
+            "customB": "valB"
+          }
+        }
+      }
+    },
+    "agents": {},
+    "capabilities": {}
+  },
+  "invocation": "provider-a/model-a#fast"
+}

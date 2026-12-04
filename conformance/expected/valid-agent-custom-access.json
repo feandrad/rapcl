@@ -1,0 +1,8 @@
+{
+  "type": "custom",
+  "adapter": "grpc-harness",
+  "config": {
+    "tls": true,
+    "port": 50051
+  }
+}

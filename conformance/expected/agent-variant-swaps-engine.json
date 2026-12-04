@@ -1,0 +1,18 @@
+{
+  "kind": "agent",
+  "agent": {
+    "id": "todd",
+    "name": "Todd",
+    "description": "Testing agent.",
+    "capabilities": []
+  },
+  "provider": {
+    "type": "google",
+    "model": "gemini-neon-high",
+    "timeout": 300
+  },
+  "requestedVariant": "agy-neon",
+  "providerId": "antigravity",
+  "agentVariant": "agy-neon",
+  "providerVariant": "high"
+}

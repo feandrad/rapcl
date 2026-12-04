@@ -1,0 +1,21 @@
+{
+  "$schema": "../schema/capabilities.schema.json",
+  "capabilities": {
+    "code-generation": {
+      "name": "Code Generation",
+      "description": "Generate high-quality source code from requirements."
+    },
+    "code-review": {
+      "name": "Code Review",
+      "description": "Analyze source code for defects, risks, and improvement opportunities."
+    },
+    "code-review-specialized": {
+      "name": "Code Review — Specialized",
+      "description": "Deep architectural and security review specialized for high-assurance codebases."
+    },
+    "repository-editing": {
+      "name": "Repository Editing",
+      "description": "Modify files and apply patches directly within a source repository."
+    }
+  }
+}

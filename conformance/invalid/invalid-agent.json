@@ -1,0 +1,19 @@
+{
+  "description": "Agent missing required description field fails validation",
+  "action": "validateConfig",
+  "config": {
+    "providers": {
+      "dummy": {
+        "type": "dummy",
+        "model": "dummy"
+      }
+    },
+    "agents": {
+      "broken-agent": {
+        "provider": "dummy",
+        "name": "Broken Agent"
+      }
+    },
+    "capabilities": {}
+  }
+}

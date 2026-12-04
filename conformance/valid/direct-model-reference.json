@@ -1,0 +1,10 @@
+{
+  "description": "Direct model reference with multiple slashes in model identifier",
+  "action": "resolveInvocation",
+  "config": {
+    "providers": {},
+    "agents": {},
+    "capabilities": {}
+  },
+  "invocation": "openrouter/anthropic/claude-sonnet-4.5"
+}

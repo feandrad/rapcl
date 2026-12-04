@@ -1,0 +1,8 @@
+{
+  "kind": "direct-model",
+  "provider": {
+    "type": "openai",
+    "model": "gpt-4o",
+    "timeout": 60
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "description": "Agent discovery listing materializes capabilities without leaking provider credentials",
+  "action": "listAgents",
+  "config": {
+    "providers": {
+      "secret-provider": {
+        "type": "openai",
+        "model": "gpt-5.6",
+        "apiKey": "SUPER_SECRET_KEY_123",
+        "baseUrl": "https://api.openai.com/v1"
+      }
+    },
+    "capabilities": {
+      "code-review": {
+        "name": "Code Review",
+        "description": "Analyze source code."
+      }
+    },
+    "agents": {
+      "reviewer": {
+        "provider": "secret-provider",
+        "name": "Reviewer",
+        "description": "Performs code review.",
+        "capabilities": ["code-review"]
+      }
+    }
+  }
+}

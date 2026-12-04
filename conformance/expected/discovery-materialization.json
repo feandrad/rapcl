@@ -1,0 +1,14 @@
+[
+  {
+    "id": "reviewer",
+    "name": "Reviewer",
+    "description": "Performs code review.",
+    "capabilities": [
+      {
+        "id": "code-review",
+        "name": "Code Review",
+        "description": "Analyze source code."
+      }
+    ]
+  }
+]

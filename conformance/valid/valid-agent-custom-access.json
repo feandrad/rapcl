@@ -1,0 +1,29 @@
+{
+  "description": "Agent configured with custom access adapter returns custom access definition",
+  "action": "getAgentAccess",
+  "agentId": "custom-agent",
+  "config": {
+    "providers": {
+      "local-provider": {
+        "type": "openai-compatible",
+        "model": "codellama"
+      }
+    },
+    "capabilities": {},
+    "agents": {
+      "custom-agent": {
+        "provider": "local-provider",
+        "name": "Custom Agent",
+        "description": "Agent accessed via proprietary custom adapter.",
+        "access": {
+          "type": "custom",
+          "adapter": "grpc-harness",
+          "config": {
+            "tls": true,
+            "port": 50051
+          }
+        }
+      }
+    }
+  }
+}

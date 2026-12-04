@@ -1,0 +1,28 @@
+{
+  "description": "Agent discovery listing does not expose access configuration",
+  "action": "listAgents",
+  "config": {
+    "providers": {
+      "cloud-provider": {
+        "type": "openai",
+        "model": "gpt-5.6"
+      }
+    },
+    "capabilities": {},
+    "agents": {
+      "secure-agent": {
+        "provider": "cloud-provider",
+        "name": "Secure Agent",
+        "description": "Agent with confidential access details.",
+        "access": {
+          "type": "command",
+          "command": "orc",
+          "args": [
+            "--internal-key",
+            "secret"
+          ]
+        }
+      }
+    }
+  }
+}

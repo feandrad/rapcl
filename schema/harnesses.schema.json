@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/rapcl/spec/main/schema/harnesses.schema.json",
+  "title": "RAPcl Harnesses Configuration",
+  "description": "Schema for RAPcl harnesses.json defining discovered or configured execution harnesses on the machine.",
+  "type": "object",
+  "required": [
+    "harnesses"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "harnesses": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/harnessDefinition"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "harnessDefinition": {
+      "type": "object",
+      "required": [
+        "command"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Human-readable harness name."
+        },
+        "description": {
+          "type": "string",
+          "description": "Description of the harness and its ecosystem."
+        },
+        "command": {
+          "type": "string",
+          "description": "Primary executable command name.",
+          "minLength": 1
+        },
+        "available": {
+          "type": "boolean",
+          "description": "Whether this harness is detected as installed on the machine."
+        },
+        "path": {
+          "type": "string",
+          "description": "Absolute resolved filesystem path to the executable if found."
+        },
+        "platforms": {
+          "type": "object",
+          "description": "Platform-specific invocation specifications (e.g. darwin, linux).",
+          "properties": {
+            "darwin": {
+              "$ref": "#/$defs/platformCall"
+            },
+            "linux": {
+              "$ref": "#/$defs/platformCall"
+            }
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/platformCall"
+          }
+        },
+        "call": {
+          "$ref": "#/$defs/platformCall",
+          "description": "Normalized invocation specification resolved for the current host."
+        }
+      },
+      "additionalProperties": true
+    },
+    "platformCall": {
+      "type": "object",
+      "required": [
+        "command"
+      ],
+      "properties": {
+        "command": {
+          "type": "string",
+          "minLength": 1
+        },
+        "args": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "template": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    }
+  }
+}

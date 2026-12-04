@@ -1,0 +1,13 @@
+{
+  "description": "Capability definition missing required description field fails validation",
+  "action": "validateConfig",
+  "config": {
+    "providers": {},
+    "agents": {},
+    "capabilities": {
+      "broken-cap": {
+        "name": "Broken Capability"
+      }
+    }
+  }
+}

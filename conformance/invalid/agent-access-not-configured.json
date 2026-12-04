@@ -1,0 +1,21 @@
+{
+  "description": "Access request for agent without access adapter configured fails",
+  "action": "getAgentAccess",
+  "agentId": "plain-agent",
+  "config": {
+    "providers": {
+      "local-provider": {
+        "type": "openai-compatible",
+        "model": "codellama"
+      }
+    },
+    "capabilities": {},
+    "agents": {
+      "plain-agent": {
+        "provider": "local-provider",
+        "name": "Plain Agent",
+        "description": "Agent without access configured."
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "kind": "agent",
+  "agent": {
+    "id": "todd",
+    "name": "Todd",
+    "description": "Testing agent.",
+    "capabilities": []
+  },
+  "provider": {
+    "type": "openai-compatible",
+    "model": "qwen-big",
+    "timeout": 1200
+  },
+  "requestedVariant": "big-model",
+  "providerId": "local-ollama",
+  "agentVariant": "big-model",
+  "providerVariant": "big"
+}

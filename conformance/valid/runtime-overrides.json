@@ -1,0 +1,45 @@
+{
+  "description": "Deterministic merge precedence: Provider -> Variant -> RuntimeOverrides",
+  "action": "resolveInvocation",
+  "config": {
+    "providers": {
+      "openai-reasoner": {
+        "type": "openai",
+        "model": "gpt-5.6",
+        "timeout": 300,
+        "options": {
+          "baseOpt": "baseVal",
+          "keepOpt": "keepVal"
+        },
+        "tags": ["baseTag"],
+        "variants": {
+          "high": {
+            "effort": "high",
+            "timeout": 450,
+            "options": {
+              "baseOpt": "variantVal"
+            },
+            "tags": ["variantTag"]
+          }
+        }
+      }
+    },
+    "agents": {
+      "sentinel": {
+        "provider": "openai-reasoner",
+        "name": "Sentinel",
+        "description": "Analysis agent."
+      }
+    },
+    "capabilities": {}
+  },
+  "invocation": "agent:sentinel#high",
+  "runtimeOverrides": {
+    "timeout": 999,
+    "options": {
+      "baseOpt": "overrideVal",
+      "newOpt": "newVal"
+    },
+    "tags": ["overrideTag"]
+  }
+}

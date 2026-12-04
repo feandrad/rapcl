@@ -1,0 +1,8 @@
+{
+  "type": "command",
+  "command": "orc",
+  "args": [
+    "--mode",
+    "batch"
+  ]
+}

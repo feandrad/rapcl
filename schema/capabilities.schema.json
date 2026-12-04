@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/rapcl/spec/main/schema/capabilities.schema.json",
+  "title": "RAPcl Capabilities Configuration",
+  "description": "Schema for RAPcl capabilities.json defining reusable, global agent capability definitions.",
+  "type": "object",
+  "required": [
+    "capabilities"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "capabilities": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/capabilityDefinition"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "capabilityDefinition": {
+      "type": "object",
+      "required": [
+        "name",
+        "description"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Human-readable display name for the capability.",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "description": "Clear explanation of what the capability enables an agent to do.",
+          "minLength": 1
+        }
+      },
+      "not": {
+        "anyOf": [
+          { "required": ["variants"] },
+          { "required": ["extends"] }
+        ]
+      },
+      "additionalProperties": true
+    }
+  }
+}

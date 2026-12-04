@@ -1,0 +1,25 @@
+{
+  "description": "Provider resolution is orthogonal to access adapter configuration",
+  "action": "resolveInvocation",
+  "invocation": "agent:hybrid-agent",
+  "config": {
+    "providers": {
+      "cloud-provider": {
+        "type": "anthropic",
+        "model": "claude-sonnet-4.5"
+      }
+    },
+    "capabilities": {},
+    "agents": {
+      "hybrid-agent": {
+        "provider": "cloud-provider",
+        "name": "Hybrid Agent",
+        "description": "Agent with both provider and access adapter.",
+        "access": {
+          "type": "http",
+          "endpoint": "http://127.0.0.1:8080"
+        }
+      }
+    }
+  }
+}

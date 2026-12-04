@@ -1,0 +1,10 @@
+{
+  "description": "Invocation of non-existent agent fails with UNKNOWN_AGENT",
+  "action": "resolveInvocation",
+  "config": {
+    "providers": {},
+    "agents": {},
+    "capabilities": {}
+  },
+  "invocation": "agent:missing-agent"
+}

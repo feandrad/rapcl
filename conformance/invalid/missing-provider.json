@@ -1,0 +1,16 @@
+{
+  "description": "Agent referencing non-existent provider fails with UNKNOWN_PROVIDER",
+  "action": "resolveInvocation",
+  "config": {
+    "providers": {},
+    "agents": {
+      "orphan": {
+        "provider": "non-existent-provider",
+        "name": "Orphan",
+        "description": "Orphan agent"
+      }
+    },
+    "capabilities": {}
+  },
+  "invocation": "agent:orphan"
+}

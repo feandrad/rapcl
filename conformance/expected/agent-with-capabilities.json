@@ -1,0 +1,17 @@
+{
+  "id": "capable-agent",
+  "name": "Capable Agent",
+  "description": "Agent declaring multiple capabilities.",
+  "capabilities": [
+    {
+      "id": "code-review",
+      "name": "Code Review",
+      "description": "Analyze source code."
+    },
+    {
+      "id": "code-generation",
+      "name": "Code Generation",
+      "description": "Generate source code."
+    }
+  ]
+}

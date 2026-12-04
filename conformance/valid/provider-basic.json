@@ -1,0 +1,16 @@
+{
+  "description": "Basic provider lookup and direct invocation",
+  "action": "resolveInvocation",
+  "config": {
+    "providers": {
+      "openai-basic": {
+        "type": "openai",
+        "model": "gpt-4o",
+        "timeout": 60
+      }
+    },
+    "agents": {},
+    "capabilities": {}
+  },
+  "invocation": "openai-basic/gpt-4o"
+}

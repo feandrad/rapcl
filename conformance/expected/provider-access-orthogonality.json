@@ -1,0 +1,13 @@
+{
+  "kind": "agent",
+  "agent": {
+    "id": "hybrid-agent",
+    "name": "Hybrid Agent",
+    "description": "Agent with both provider and access adapter.",
+    "capabilities": []
+  },
+  "provider": {
+    "type": "anthropic",
+    "model": "claude-sonnet-4.5"
+  }
+}

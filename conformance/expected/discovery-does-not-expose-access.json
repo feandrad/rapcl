@@ -1,0 +1,8 @@
+[
+  {
+    "id": "secure-agent",
+    "name": "Secure Agent",
+    "description": "Agent with confidential access details.",
+    "capabilities": []
+  }
+]

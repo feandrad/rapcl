@@ -1,0 +1,15 @@
+{
+  "kind": "agent",
+  "agent": {
+    "id": "coder",
+    "name": "Coder",
+    "description": "Local coding agent.",
+    "capabilities": []
+  },
+  "provider": {
+    "type": "openai-compatible",
+    "baseUrl": "http://localhost:11434/v1",
+    "model": "codellama",
+    "timeout": 600
+  }
+}

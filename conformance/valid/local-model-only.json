@@ -1,0 +1,12 @@
+{
+  "description": "Local model metadata defining a custom model absent from upstream",
+  "action": "applyLocalModelOverrides",
+  "upstream": {},
+  "local": {
+    "custom-corp/model-v1": {
+      "name": "Custom Model V1",
+      "reasoning": true,
+      "contextWindow": 64000
+    }
+  }
+}

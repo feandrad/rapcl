@@ -1,0 +1,8 @@
+{
+  "custom-corp/model-v1": {
+    "id": "custom-corp/model-v1",
+    "name": "Custom Model V1",
+    "reasoning": true,
+    "contextWindow": 64000
+  }
+}

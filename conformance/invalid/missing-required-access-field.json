@@ -1,0 +1,24 @@
+{
+  "description": "Access configuration missing required field fails",
+  "action": "getAgentAccess",
+  "agentId": "incomplete-agent",
+  "config": {
+    "providers": {
+      "local-provider": {
+        "type": "openai-compatible",
+        "model": "codellama"
+      }
+    },
+    "capabilities": {},
+    "agents": {
+      "incomplete-agent": {
+        "provider": "local-provider",
+        "name": "Incomplete Agent",
+        "description": "Command access missing command string.",
+        "access": {
+          "type": "command"
+        }
+      }
+    }
+  }
+}

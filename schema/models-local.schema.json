@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/rapcl/spec/main/schema/models-local.schema.json",
+  "title": "RAPcl Local Model Metadata",
+  "description": "Schema for models.local.json defining user-owned local model metadata additions and upstream overrides.",
+  "type": "object",
+  "required": [
+    "models"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "models": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/modelMetadata"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "modelMetadata": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Display name of the model."
+        },
+        "reasoning": {
+          "type": "boolean",
+          "description": "Whether the model supports reasoning / chain-of-thought processing."
+        },
+        "tool_call": {
+          "type": "boolean",
+          "description": "Whether the model supports tool calling / function calling."
+        },
+        "attachment": {
+          "type": "boolean",
+          "description": "Whether the model supports file/image attachments."
+        },
+        "structured_output": {
+          "type": "boolean",
+          "description": "Whether the model supports structured outputs (e.g. JSON mode)."
+        },
+        "contextWindow": {
+          "type": "integer",
+          "description": "Maximum context window size in tokens.",
+          "minimum": 1
+        },
+        "maxOutputTokens": {
+          "type": "integer",
+          "description": "Maximum output tokens.",
+          "minimum": 1
+        },
+        "doc": {
+          "type": "string",
+          "description": "Documentation URL for the model.",
+          "format": "uri"
+        }
+      },
+      "additionalProperties": true
+    }
+  }
+}

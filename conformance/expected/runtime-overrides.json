@@ -1,0 +1,15 @@
+{
+  "kind": "agent",
+  "provider": {
+    "type": "openai",
+    "model": "gpt-5.6",
+    "timeout": 999,
+    "effort": "high",
+    "options": {
+      "baseOpt": "overrideVal",
+      "keepOpt": "keepVal",
+      "newOpt": "newVal"
+    },
+    "tags": ["overrideTag"]
+  }
+}

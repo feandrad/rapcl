@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/rapcl/spec/main/schema/providers.schema.json",
+  "title": "RAPcl Providers Configuration",
+  "description": "Schema for RAPcl providers.json defining named inference execution configurations and their local variants.",
+  "type": "object",
+  "required": [
+    "providers"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "providers": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/providerDefinition"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "providerDefinition": {
+      "type": "object",
+      "required": [
+        "type",
+        "model"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "Transport or inference backend type (e.g. 'openai', 'openai-compatible', 'anthropic', 'ollama').",
+          "minLength": 1
+        },
+        "model": {
+          "type": "string",
+          "description": "The default model identifier for this provider.",
+          "minLength": 1
+        },
+        "baseUrl": {
+          "type": "string",
+          "description": "Base URL for the inference endpoint.",
+          "format": "uri"
+        },
+        "apiKey": {
+          "type": "string",
+          "description": "API key or environment variable reference (e.g. '${OPENAI_API_KEY}')."
+        },
+        "timeout": {
+          "type": "integer",
+          "description": "Request timeout in seconds.",
+          "minimum": 0
+        },
+        "headers": {
+          "type": "object",
+          "description": "Custom HTTP headers.",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "variants": {
+          "type": "object",
+          "description": "Provider-scoped variant overlays.",
+          "propertyNames": {
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/variantDefinition"
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "variantDefinition": {
+      "type": "object",
+      "description": "Ephemeral configuration overlay for a provider. Must not contain nested variants or provider inheritance.",
+      "properties": {
+        "model": {
+          "type": "string",
+          "minLength": 1
+        },
+        "timeout": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "headers": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      },
+      "not": {
+        "required": ["variants"]
+      },
+      "additionalProperties": true
+    }
+  }
+}

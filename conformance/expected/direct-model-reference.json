@@ -1,0 +1,13 @@
+{
+  "kind": "direct-model",
+  "reference": {
+    "kind": "direct-model",
+    "providerId": "openrouter",
+    "modelId": "anthropic/claude-sonnet-4.5",
+    "canonical": "openrouter/anthropic/claude-sonnet-4.5"
+  },
+  "provider": {
+    "type": "openrouter",
+    "model": "anthropic/claude-sonnet-4.5"
+  }
+}

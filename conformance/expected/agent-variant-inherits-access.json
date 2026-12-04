@@ -1,0 +1,8 @@
+{
+  "type": "command",
+  "command": "codex",
+  "args": [
+    "--profile",
+    "local"
+  ]
+}

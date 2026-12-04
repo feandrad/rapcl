@@ -1,0 +1,31 @@
+{
+  "name": "rapcl-root",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "packageManager": "pnpm@10.15.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/feandrad/rapcl.git"
+  },
+  "homepage": "https://github.com/feandrad/rapcl#readme",
+  "bugs": {
+    "url": "https://github.com/feandrad/rapcl/issues"
+  },
+  "scripts": {
+    "build": "pnpm --filter @rapcl/core build",
+    "typecheck": "pnpm --filter @rapcl/core typecheck",
+    "lint": "pnpm --filter @rapcl/core lint",
+    "format:check": "pnpm --filter @rapcl/core format:check",
+    "test": "pnpm --filter @rapcl/core test",
+    "test:conformance": "pnpm --filter @rapcl/core test:conformance",
+    "validate:schema": "pnpm --filter @rapcl/core validate:schema",
+    "validate:examples": "pnpm --filter @rapcl/core validate:examples",
+    "verify": "pnpm --filter @rapcl/core verify",
+    "check": "pnpm --filter @rapcl/core check",
+    "update:models-dev": "bash scripts/update-models-dev.sh",
+    "test:models-dev": "bash scripts/update-models-dev.test.sh",
+    "split:models-dev": "python3 scripts/split-models-dev.py",
+    "test:split-models-dev": "python3 scripts/split-models-dev.test.py"
+  }
+}

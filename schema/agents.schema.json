@@ -1,0 +1,202 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/rapcl/spec/main/schema/agents.schema.json",
+  "title": "RAPcl Agents Configuration",
+  "description": "Schema for RAPcl agents.json defining AI agents, their backing provider, and declared capabilities.",
+  "type": "object",
+  "required": [
+    "agents"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "agents": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/agentDefinition"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "agentDefinition": {
+      "type": "object",
+      "required": [
+        "provider",
+        "name",
+        "description"
+      ],
+      "properties": {
+        "provider": {
+          "type": "string",
+          "description": "The Provider ID backing this agent.",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        },
+        "name": {
+          "type": "string",
+          "description": "Human-readable display name for the agent.",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "description": "Clear explanation of the agent's purpose and role.",
+          "minLength": 1
+        },
+        "capabilities": {
+          "type": "array",
+          "description": "List of capability IDs declared by this agent.",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          }
+        },
+        "instructions": {
+          "type": "string",
+          "description": "Optional system prompt instructions for the agent."
+        },
+        "tools": {
+          "type": "array",
+          "description": "Optional tool declarations available to the agent."
+        },
+        "skills": {
+          "type": "array",
+          "description": "Optional skills available to the agent."
+        },
+        "permissions": {
+          "type": "object",
+          "description": "Optional application-specific permissions."
+        },
+        "access": {
+          "description": "Optional access configuration describing how an application-side adapter connects to the external agent or harness.",
+          "$ref": "#/$defs/access"
+        },
+        "variants": {
+          "type": "object",
+          "description": "Optional Agent variants, selected as agent:<agent-id>#<variant-id>. An Agent variant swaps only the engine (provider, provider variant, and access); the persona is inherited from the Agent.",
+          "propertyNames": {
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/agentVariant"
+          }
+        }
+      },
+      "not": {
+        "required": ["extends"]
+      },
+      "additionalProperties": true
+    },
+    "agentVariant": {
+      "type": "object",
+      "description": "An engine swap for an Agent. Every field is optional and defaults to the Agent's own engine. Agent variants cannot nest and cannot change the persona.",
+      "properties": {
+        "provider": {
+          "type": "string",
+          "description": "The Provider ID backing this variant. Defaults to the Agent's provider.",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        },
+        "providerVariant": {
+          "type": "string",
+          "description": "Optional variant of the provider this Agent variant resolves to. When absent, no provider variant is applied.",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        },
+        "access": {
+          "description": "The access configuration for this variant. Defaults to the Agent's access.",
+          "$ref": "#/$defs/access"
+        }
+      },
+      "additionalProperties": false
+    },
+    "access": {
+      "description": "Access configuration describing how an application-side adapter connects to the external agent or harness.",
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "command"
+            },
+            "command": {
+              "type": "string",
+              "minLength": 1
+            },
+            "args": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "type",
+            "command"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "http"
+            },
+            "endpoint": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "type",
+            "endpoint"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "socket"
+            },
+            "path": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "type",
+            "path"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "custom"
+            },
+            "adapter": {
+              "type": "string",
+              "minLength": 1
+            },
+            "config": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "type",
+            "adapter"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}

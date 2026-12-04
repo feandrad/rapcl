@@ -1,0 +1,16 @@
+{
+  "kind": "agent",
+  "agent": {
+    "id": "sentinel",
+    "name": "Sentinel",
+    "description": "Analysis agent.",
+    "capabilities": []
+  },
+  "provider": {
+    "type": "openai",
+    "model": "gpt-5.6",
+    "timeout": 600,
+    "effort": "high"
+  },
+  "requestedVariant": "high"
+}

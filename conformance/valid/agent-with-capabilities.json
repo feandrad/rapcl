@@ -1,0 +1,34 @@
+{
+  "description": "Agent discovery with materialized capabilities",
+  "action": "getAgent",
+  "agentId": "capable-agent",
+  "config": {
+    "providers": {
+      "dummy-provider": {
+        "type": "test",
+        "model": "test-model"
+      }
+    },
+    "capabilities": {
+      "code-review": {
+        "name": "Code Review",
+        "description": "Analyze source code."
+      },
+      "code-generation": {
+        "name": "Code Generation",
+        "description": "Generate source code."
+      }
+    },
+    "agents": {
+      "capable-agent": {
+        "provider": "dummy-provider",
+        "name": "Capable Agent",
+        "description": "Agent declaring multiple capabilities.",
+        "capabilities": [
+          "code-review",
+          "code-generation"
+        ]
+      }
+    }
+  }
+}

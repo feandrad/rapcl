@@ -1,0 +1,5 @@
+{
+  "description": "Malformed agent reference without agent ID fails with MALFORMED_INVOCATION",
+  "action": "parseInvocation",
+  "invocation": "agent:"
+}

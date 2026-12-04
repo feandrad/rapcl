@@ -1,0 +1,5 @@
+{
+  "description": "Malformed direct model reference missing model ID fails with MALFORMED_INVOCATION",
+  "action": "parseInvocation",
+  "invocation": "openai/"
+}

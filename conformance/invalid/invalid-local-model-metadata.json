@@ -1,0 +1,14 @@
+{
+  "description": "Local model metadata with empty model identifier fails validation",
+  "action": "validateConfig",
+  "config": {
+    "providers": {},
+    "agents": {},
+    "capabilities": {},
+    "localModels": {
+      "": {
+        "reasoning": true
+      }
+    }
+  }
+}

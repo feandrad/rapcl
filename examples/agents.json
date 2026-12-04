@@ -1,0 +1,70 @@
+{
+  "$schema": "../schema/agents.schema.json",
+  "agents": {
+    "sentinel": {
+      "provider": "openai-reasoner",
+      "name": "Sentinel",
+      "description": "General-purpose reasoning and code quality agent.",
+      "capabilities": [
+        "code-review"
+      ]
+    },
+    "coding-agent": {
+      "provider": "local-coder",
+      "name": "Coding Agent",
+      "description": "Software engineering agent capable of direct codebase editing.",
+      "capabilities": [
+        "code-generation",
+        "code-review",
+        "repository-editing"
+      ]
+    },
+    "security-reviewer": {
+      "provider": "openai-reasoner",
+      "name": "Security Reviewer",
+      "description": "Specialized agent dedicated to identifying high-assurance security vulnerabilities.",
+      "capabilities": [
+        "code-review-specialized"
+      ]
+    },
+    "tim-drake": {
+      "provider": "workstation-ollama",
+      "name": "Tim Drake",
+      "description": "Opportunistic software engineering agent backed by local Qwen 2.5/3 Coder 30B via Ollama.",
+      "capabilities": [
+        "code-generation",
+        "code-review",
+        "repository-editing"
+      ],
+      "access": {
+        "type": "command",
+        "command": "orc"
+      },
+      "variants": {
+        "claude-cloud": {
+          "provider": "anthropic-cloud",
+          "providerVariant": "extended-thinking",
+          "access": {
+            "type": "command",
+            "command": "claude"
+          }
+        },
+        "local-fast": {
+          "providerVariant": "fast"
+        }
+      }
+    },
+    "remote-reviewer": {
+      "provider": "openai-reasoner",
+      "name": "Remote Reviewer",
+      "description": "Remote review agent accessible via HTTP daemon.",
+      "capabilities": [
+        "code-review"
+      ],
+      "access": {
+        "type": "http",
+        "endpoint": "http://127.0.0.1:9000"
+      }
+    }
+  }
+}

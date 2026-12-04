@@ -1,0 +1,64 @@
+{
+  "description": "An Agent variant without access inherits the Agent's access",
+  "action": "getAgentAccess",
+  "agentId": "todd",
+  "variantId": "big-model",
+  "config": {
+    "providers": {
+      "local-ollama": {
+        "type": "openai-compatible",
+        "model": "qwen",
+        "timeout": 900,
+        "variants": {
+          "high": {
+            "model": "qwen-high"
+          },
+          "big": {
+            "model": "qwen-big",
+            "timeout": 1200
+          }
+        }
+      },
+      "antigravity": {
+        "type": "google",
+        "model": "gemini-flash",
+        "timeout": 300,
+        "variants": {
+          "high": {
+            "model": "gemini-neon-high"
+          }
+        }
+      }
+    },
+    "agents": {
+      "todd": {
+        "provider": "local-ollama",
+        "name": "Todd",
+        "description": "Testing agent.",
+        "instructions": "Act as Todd.",
+        "access": {
+          "type": "command",
+          "command": "codex",
+          "args": [
+            "--profile",
+            "local"
+          ]
+        },
+        "variants": {
+          "agy-neon": {
+            "provider": "antigravity",
+            "providerVariant": "high",
+            "access": {
+              "type": "command",
+              "command": "agy"
+            }
+          },
+          "big-model": {
+            "providerVariant": "big"
+          }
+        }
+      }
+    },
+    "capabilities": {}
+  }
+}

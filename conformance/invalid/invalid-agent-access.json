@@ -1,0 +1,24 @@
+{
+  "description": "Access configuration with invalid transport type fails",
+  "action": "getAgentAccess",
+  "agentId": "bad-access-agent",
+  "config": {
+    "providers": {
+      "local-provider": {
+        "type": "openai-compatible",
+        "model": "codellama"
+      }
+    },
+    "capabilities": {},
+    "agents": {
+      "bad-access-agent": {
+        "provider": "local-provider",
+        "name": "Bad Access Agent",
+        "description": "Agent with invalid transport type.",
+        "access": {
+          "type": "unsupported-type"
+        }
+      }
+    }
+  }
+}

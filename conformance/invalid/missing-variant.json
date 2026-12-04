@@ -1,0 +1,26 @@
+{
+  "description": "Invocation requesting non-existent variant fails explicitly with UNKNOWN_VARIANT",
+  "action": "resolveInvocation",
+  "config": {
+    "providers": {
+      "openai-reasoner": {
+        "type": "openai",
+        "model": "gpt-5.6",
+        "variants": {
+          "high": {
+            "effort": "high"
+          }
+        }
+      }
+    },
+    "agents": {
+      "sentinel": {
+        "provider": "openai-reasoner",
+        "name": "Sentinel",
+        "description": "Analysis agent."
+      }
+    },
+    "capabilities": {}
+  },
+  "invocation": "agent:sentinel#unknown-variant"
+}

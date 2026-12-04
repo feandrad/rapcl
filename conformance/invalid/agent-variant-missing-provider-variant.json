@@ -1,0 +1,56 @@
+{
+  "description": "An Agent variant whose providerVariant does not exist on the provider it resolves to fails with UNKNOWN_VARIANT",
+  "action": "resolveInvocation",
+  "config": {
+    "providers": {
+      "local-ollama": {
+        "type": "openai-compatible",
+        "model": "qwen",
+        "timeout": 900,
+        "variants": {
+          "high": {
+            "model": "qwen-high"
+          },
+          "big": {
+            "model": "qwen-big",
+            "timeout": 1200
+          }
+        }
+      },
+      "antigravity": {
+        "type": "google",
+        "model": "gemini-flash",
+        "timeout": 300,
+        "variants": {
+          "high": {
+            "model": "gemini-neon-high"
+          }
+        }
+      }
+    },
+    "agents": {
+      "todd": {
+        "provider": "local-ollama",
+        "name": "Todd",
+        "description": "Testing agent.",
+        "instructions": "Act as Todd.",
+        "access": {
+          "type": "command",
+          "command": "codex",
+          "args": [
+            "--profile",
+            "local"
+          ]
+        },
+        "variants": {
+          "agy-big": {
+            "provider": "antigravity",
+            "providerVariant": "big"
+          }
+        }
+      }
+    },
+    "capabilities": {}
+  },
+  "invocation": "agent:todd#agy-big"
+}

@@ -1,0 +1,21 @@
+{
+  "description": "Agent referencing non-existent capability fails cross-file semantic validation",
+  "action": "validateConfig",
+  "config": {
+    "providers": {
+      "dummy": {
+        "type": "dummy",
+        "model": "dummy"
+      }
+    },
+    "agents": {
+      "agent-1": {
+        "provider": "dummy",
+        "name": "Agent One",
+        "description": "Agent with invalid capability",
+        "capabilities": ["ghost-capability"]
+      }
+    },
+    "capabilities": {}
+  }
+}

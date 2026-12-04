@@ -1,0 +1,29 @@
+{
+  "description": "Agent configured with command access adapter returns command access definition",
+  "action": "getAgentAccess",
+  "agentId": "cli-agent",
+  "config": {
+    "providers": {
+      "local-provider": {
+        "type": "openai-compatible",
+        "model": "codellama"
+      }
+    },
+    "capabilities": {},
+    "agents": {
+      "cli-agent": {
+        "provider": "local-provider",
+        "name": "CLI Agent",
+        "description": "Local CLI execution agent.",
+        "access": {
+          "type": "command",
+          "command": "orc",
+          "args": [
+            "--mode",
+            "batch"
+          ]
+        }
+      }
+    }
+  }
+}

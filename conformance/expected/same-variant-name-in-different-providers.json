@@ -1,0 +1,10 @@
+{
+  "kind": "direct-model",
+  "provider": {
+    "type": "openai",
+    "model": "model-a",
+    "timeout": 10,
+    "customA": "valA"
+  },
+  "requestedVariant": "fast"
+}

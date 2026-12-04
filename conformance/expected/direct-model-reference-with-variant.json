@@ -1,0 +1,11 @@
+{
+  "kind": "direct-model",
+  "provider": {
+    "type": "openrouter",
+    "model": "anthropic/claude-sonnet-4.5",
+    "baseUrl": "https://openrouter.ai/api/v1",
+    "effort": "high",
+    "timeout": 500
+  },
+  "requestedVariant": "high"
+}

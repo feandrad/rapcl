@@ -1,0 +1,22 @@
+{
+  "description": "Agent referencing non-existent capability fails discovery with UNKNOWN_CAPABILITY",
+  "action": "getAgent",
+  "agentId": "bad-agent",
+  "config": {
+    "providers": {
+      "dummy": {
+        "type": "dummy",
+        "model": "dummy"
+      }
+    },
+    "agents": {
+      "bad-agent": {
+        "provider": "dummy",
+        "name": "Bad Agent",
+        "description": "Bad agent",
+        "capabilities": ["non-existent-capability"]
+      }
+    },
+    "capabilities": {}
+  }
+}

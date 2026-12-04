@@ -1,0 +1,22 @@
+{
+  "description": "Direct model reference with variant and model replacement on configured provider",
+  "action": "resolveInvocation",
+  "config": {
+    "providers": {
+      "openrouter": {
+        "type": "openrouter",
+        "model": "default-model",
+        "baseUrl": "https://openrouter.ai/api/v1",
+        "variants": {
+          "high": {
+            "effort": "high",
+            "timeout": 500
+          }
+        }
+      }
+    },
+    "agents": {},
+    "capabilities": {}
+  },
+  "invocation": "openrouter/anthropic/claude-sonnet-4.5#high"
+}

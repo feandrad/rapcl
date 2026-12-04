@@ -1,0 +1,25 @@
+{
+  "description": "Agent configured with HTTP access adapter returns HTTP access definition",
+  "action": "getAgentAccess",
+  "agentId": "http-agent",
+  "config": {
+    "providers": {
+      "cloud-provider": {
+        "type": "anthropic",
+        "model": "claude-sonnet-4.5"
+      }
+    },
+    "capabilities": {},
+    "agents": {
+      "http-agent": {
+        "provider": "cloud-provider",
+        "name": "HTTP Agent",
+        "description": "Agent accessed over HTTP daemon.",
+        "access": {
+          "type": "http",
+          "endpoint": "http://127.0.0.1:9000/v1/agent"
+        }
+      }
+    }
+  }
+}
