@@ -8,7 +8,7 @@ It defines a common contract for Agent and Harness discovery, resolution, config
 
 The project is **spec-first**: the specification, schemas, examples, and conformance fixtures define the contract. SDKs, adapters, CLIs, and runtimes should conform to that contract rather than redefine it.
 
-> **Status:** Version `0.2.1` (Pre-1.0). The formal specifications, JSON Schemas, canonical examples, conformance test suite, Go administrative CLI (`cmd/rapcl`), and TypeScript reference implementation (`@rapcl/core`) are established. See [CHANGELOG.md](CHANGELOG.md) for release notes.
+> **Status:** Version `0.2.2` (Pre-1.0). The formal specifications, JSON Schemas, canonical examples, conformance test suite, Go administrative CLI (`cmd/rapcl`), and TypeScript reference implementation (`@rapcl/core`) are established. See [CHANGELOG.md](CHANGELOG.md) for release notes.
 
 > **Canonical Responsibility Statement:**  
 > RAPCL standardizes access to agents; it does not run them. It defines how applications identify, discover, configure, resolve, and access externally executed agents, while leaving agent execution, harness behavior, orchestration, and lifecycle management to external runtimes.

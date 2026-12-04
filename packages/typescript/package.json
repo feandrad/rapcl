@@ -1,6 +1,6 @@
 {
   "name": "@rapcl/core",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Reference implementation for RAPCL (Reusable Agent/Provider Contract Layer)",
   "type": "module",
   "license": "MIT",
